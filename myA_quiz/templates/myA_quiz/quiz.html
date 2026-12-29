@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Django Quiz</h1>
+    <form method="post" action="{% url 'myA_quiz:myu_result' %}">
+        {% csrf_token %}
+        {% for q in questions %}
+            <p>{{ forloop.counter }}. {{ q.question_text }}</p>
+            {% for choice in q.mym_choice_set.all %}
+                <label><input type="radio" name="{{ q.id }}" value="{{ choice.id }}" required> {{ choice.choice_text }}</label><br>
+            {% endfor %}
+        {% empty %}
+            <p>ยังไม่มีคำถาม</p>
+        {% endfor %}
+        {% if questions %}
+            <p><button type="submit">ส่งคำตอบ</button></p>
+        {% endif %}
+    </form>
+</body>
+</html>
